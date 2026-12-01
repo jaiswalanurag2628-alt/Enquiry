@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form for Admission | Mirza Anwar Baig Inter College</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;       /* Deep Royal Navy */
+      --primary-light: #2563eb; /* Electric Blue */
+      --primary-soft: #eff6ff;
+      --secondary: #0f172a;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-focus: #2563eb;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- ERP Provider Utility Topbar --- */
+    .erp-toolbar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      border-bottom: 1px solid #1e293b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .erp-toolbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .erp-brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .erp-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .erp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+    }
+
+    .toolbar-action-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .toolbar-action-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .toolbar-action-btn.active-json {
+      background: #065f46;
+      border-color: #10b981;
+      color: #ecfdf5;
+    }
+
+    /* --- Main Workspace Layout (Supports JSON Drawer) --- */
+    .workspace {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .workspace.with-json {
+      grid-template-columns: minmax(0, 1fr) 390px;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace.with-json {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* --- Live ERP JSON Inspector Drawer --- */
+    .json-drawer {
+      display: none;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-lg);
+      border: 1px solid #1e293b;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 88px);
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .workspace.with-json .json-drawer {
+      display: flex;
+    }
+
+    .json-drawer-header {
+      padding: 14px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .json-drawer-header h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .json-pre {
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: #38bdf8;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      flex: 1;
+    }
+
+    /* --- School Header Banner --- */
+    .school-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .school-header::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .school-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .school-info h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .school-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    .school-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-badge {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* --- Page Title Bar --- */
+    .page-title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
+    .page-title-bar h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .required-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .required-hint span {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    /* --- Multi-Step 5-Tab Wizard Stepper --- */
+    .wizard-stepper {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    body.single-page-mode .wizard-stepper {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .wizard-stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wizard-stepper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f8fafc;
+      user-select: none;
+    }
+
+    .step-item:hover {
+      background: #f1f5f9;
+    }
+
+    .step-item.locked {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .step-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+    }
+
+    .step-item.completed {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-item.active .step-num {
+      background: var(--primary-light);
+      color: #ffffff;
+    }
+
+    .step-item.completed .step-num {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .step-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .step-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .step-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* --- Quick Enquiry OTP Banner (Shown in Tab 2 / Single Page) --- */
+    .otp-banner {
+      background: linear-gradient(to right, #eff6ff, #f8fafc);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .otp-text h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .otp-text p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .otp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .otp-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .otp-input-wrap span {
+      position: absolute;
+      left: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .otp-input-wrap input {
+      padding-left: 46px !important;
+      width: 210px;
+      background: #ffffff;
+    }
+
+    /* --- Section Cards & Wizard Visibility --- */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .form-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    body:not(.single-page-mode) .wizard-section {
+      display: none;
+    }
+
+    body:not(.single-page-mode) .wizard-section.active-step {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-header h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .section-header p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .step-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.single-page-mode .step-pill {
+      display: none;
+    }
+
+    /* --- Tab 1: Instructions & Guidelines Cards --- */
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .inst-subcard {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inst-subcard-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .inst-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .inst-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.55;
+    }
+
+    .inst-bullet {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Document Badge Grid inside Tab 1 */
+    .doc-checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .doc-checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .doc-badge-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .doc-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .doc-note-chip {
+      background: var(--warning-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Age Eligibility Table */
+    .age-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .age-table th {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .age-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+
+    .age-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Helpdesk Box */
+    .helpdesk-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .helpdesk-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+
+    .helpdesk-row strong {
+      color: var(--secondary);
+      min-width: 96px;
+    }
+
+    /* Mandatory Declaration Box */
+    .declaration-box {
+      background: linear-gradient(to right, #eff6ff, #f8fafc);
+      border: 1.5px solid #93c5fd;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .declaration-box.checked {
+      background: var(--success-soft);
+      border-color: #86efac;
+    }
+
+    .declaration-box.error-shake {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .declaration-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary-light);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .declaration-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--secondary);
+      text-transform: none;
+      letter-spacing: normal;
+      cursor: pointer;
+      line-height: 1.55;
+      display: block;
+    }
+
+    .sub-divider {
+      grid-column: 1 / -1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: #f8fafc;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary-light);
+      margin-top: 8px;
+    }
+
+    /* --- Responsive 12-Column Grid --- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px 20px;
+    }
+
+    .col-3 { grid-column: span 3; }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 1024px) {
+      .col-3 { grid-column: span 6; }
+      .col-4 { grid-column: span 6; }
+    }
+
+    @media (max-width: 640px) {
+      .col-3, .col-4, .col-6, .col-8 { grid-column: span 12; }
+      .school-header { flex-direction: column; align-items: flex-start; }
+      .form-card { padding: 20px 18px; }
+    }
+
+    /* --- Form Controls --- */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.77rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    label .req {
+      color: var(--danger);
+      font-size: 0.9rem;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      transition: all 0.18s ease;
+      outline: none;
+    }
+
+    textarea {
+      height: auto;
+      min-height: 92px;
+      padding: 12px 14px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14);
+    }
+
+    input[readonly] {
+      background-color: #f1f5f9;
+      color: #475569;
+      cursor: not-allowed;
+      font-weight: 600;
+    }
+
+    .field.has-error input,
+    .field.has-error select {
+      border-color: var(--danger);
+      background-color: #fef2f2;
+    }
+
+    .error-msg {
+      font-size: 0.76rem;
+      color: var(--danger);
+      display: none;
+    }
+
+    .field.has-error .error-msg {
+      display: block;
+    }
+
+    /* --- Document Upload Cards --- */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .doc-grid { grid-template-columns: 1fr; }
+    }
+
+    .upload-box {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+      background: #f8fafc;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-box:hover,
+    .upload-box.drag-over {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .upload-box.uploaded {
+      border-style: solid;
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      height: 100%;
+      width: 100%;
+    }
+
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .upload-box.uploaded .upload-icon {
+      color: var(--success);
+    }
+
+    .upload-preview-img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border: 2px solid #ffffff;
+      box-shadow: var(--shadow-sm);
+      display: none;
+    }
+
+    .upload-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .upload-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .file-status {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--success);
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary-light);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+      opacity: 0.75;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      height: 46px;
+      padding: 0 28px;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-submit:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-reset {
+      background: #ffffff;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+      height: 46px;
+      padding: 0 20px;
+    }
+
+    .btn-reset:hover {
+      background: #f1f5f9;
+      color: var(--secondary);
+    }
+
+    /* --- Action Bar (Wizard & Single-Page Navigation) --- */
+    .action-bar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .action-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* --- Modal for Review & Submit --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 0.87rem;
+    }
+
+    .summary-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-table td:first-child {
+      font-weight: 600;
+      color: var(--text-muted);
+      width: 38%;
+    }
+
+    .modal-json-box {
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 14px;
+      border-radius: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      white-space: pre-wrap;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transform: translateY(130%);
+      transition: transform 0.25s ease;
+      z-index: 1100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ERP Provider Utility Topbar -->
+  <div class="erp-toolbar" id="erpToolbar">
+    <div class="erp-toolbar-inner">
+      <div class="erp-brand-tag">
+        <span class="erp-brand-dot"></span>
+        SchoolMitra ERP • Admission Portal Preview
+      </div>
+      <div class="erp-controls">
+        <div class="mode-switch" role="group" aria-label="Layout Mode Switcher">
+          <button type="button" class="mode-btn active" id="btnWizardMode" onclick="setLayoutMode('wizard')">
+            <i data-lucide="layers" size="14"></i> Wizard Mode (5 Tabs)
+          </button>
+          <button type="button" class="mode-btn" id="btnSingleMode" onclick="setLayoutMode('single')">
+            <i data-lucide="align-justify" size="14"></i> Single-Page View
+          </button>
+        </div>
+        <button type="button" class="toolbar-action-btn" id="btnToggleJson" onclick="toggleJsonDrawer()">
+          <i data-lucide="braces" size="14"></i> Live ERP JSON
+        </button>
+        <button type="button" class="toolbar-action-btn" onclick="copyCleanHtml()">
+          <i data-lucide="copy" size="14"></i> Copy Clean HTML
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace" id="workspace">
+    <div class="container">
+      <!-- School Brand Header -->
+      <header class="school-header">
+        <div class="school-brand">
+          <div class="school-logo" title="Mirza Anwar Baig Inter College">
+            MAB
+          </div>
+          <div class="school-info">
+            <h1>Mirza Anwar Baig Inter College</h1>
+            <div class="school-meta">
+              <span><i data-lucide="map-pin" size="15"></i> Campus Address, Uttar Pradesh</span>
+              <span><i data-lucide="phone" size="15"></i> +91 79851 17109</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-badge">
+          <i data-lucide="graduation-cap" size="18"></i>
+          Session 2026–27
+        </div>
+      </header>
+
+      <!-- Title & Required Legend -->
+      <div class="page-title-bar">
+        <h2><i data-lucide="file-text" size="24" color="#2563eb"></i> Registration Form for Admission</h2>
+        <div class="required-hint">Fields marked with <span>*</span> are mandatory</div>
+      </div>
+
+      <!-- Multi-Step 5-Tab Wizard Progress Stepper -->
+      <nav class="wizard-stepper" id="wizardStepper" aria-label="Registration Steps">
+        <div class="step-item active" data-step="1" onclick="goToStep(1)">
+          <div class="step-num" id="stepNum1">1</div>
+          <div class="step-info">
+            <span class="step-label">Step 1 of 5</span>
+            <span class="step-title">Instructions & Guidelines</span>
+          </div>
+        </div>
+        <div class="step-item locked" data-step="2" onclick="goToStep(2)">
+          <div class="step-num" id="stepNum2">2</div>
+          <div class="step-info">
+            <span class="step-label">Step 2 of 5</span>
+            <span class="step-title">Student Details</span>
+          </div>
+        </div>
+        <div class="step-item locked" data-step="3" onclick="goToStep(3)">
+          <div class="step-num" id="stepNum3">3</div>
+          <div class="step-info">
+            <span class="step-label">Step 3 of 5</span>
+            <span class="step-title">Academic & Sibling</span>
+          </div>
+        </div>
+        <div class="step-item locked" data-step="4" onclick="goToStep(4)">
+          <div class="step-num" id="stepNum4">4</div>
+          <div class="step-info">
+            <span class="step-label">Step 4 of 5</span>
+            <span class="step-title">Parent & Bank</span>
+          </div>
+        </div>
+        <div class="step-item locked" data-step="5" onclick="goToStep(5)">
+          <div class="step-num" id="stepNum5">5</div>
+          <div class="step-info">
+            <span class="step-label">Step 5 of 5</span>
+            <span class="step-title">Documents & Remarks</span>
+          </div>
+        </div>
+      </nav>
+
+      <form id="admissionForm" novalidate>
+
+        <!-- TAB 1 (STEP 1): INSTRUCTIONS & GUIDELINES -->
+        <section class="form-card wizard-section active-step" data-step="1">
+          <div class="section-header">
+            <div class="section-header-left">
+              <div class="section-icon"><i data-lucide="book-marked" size="20"></i></div>
+              <div>
+                <h3>Instructions & Admission Guidelines</h3>
+                <p>Please read the admission rules, age criteria, and required document checklist carefully before applying</p>
+              </div>
+            </div>
+            <span class="step-pill">Step 1 / 5</span>
+          </div>
+
+          <div class="inst-grid">
+            <!-- Card 1: General Admission Guidelines -->
+            <div class="inst-subcard col-6">
+              <div class="inst-subcard-title">
+                <i data-lucide="info" size="18"></i>
+                1. General Admission Guidelines
+              </div>
+              <ul class="inst-list">
+                <li>
+                  <span class="inst-bullet">1</span>
+                  <span>Submission of the online registration form does <strong>not guarantee admission</strong>. Final admission is subject to seat availability, age eligibility, and interaction/entrance assessment.</span>
+                </li>
+                <li>
+                  <span class="inst-bullet">2</span>
+                  <span>Age eligibility will be calculated strictly as on <strong>31st March 2026</strong> for the Academic Session 2026–27.</span>
+                </li>
+                <li>
+                  <span class="inst-bullet">3</span>
+                  <span>All fields marked with a red asterisk (<strong>*</strong>) are mandatory. Incomplete or inaccurate forms are liable to be rejected during verification.</span>
+                </li>
+                <li>
+                  <span class="inst-bullet">4</span>
+                  <span>Submit <strong>only one registration form per applicant</strong>. Duplicate applications for the same student will be automatically cancelled.</span>
+                </li>
+                <li>
+                  <span class="inst-bullet">5</span>
+                  <span>Parents who have already submitted an online/offline <strong>Admission Enquiry</strong> can auto-fill their details on Step 2 using OTP verification.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Card 2: Mandatory Documents Checklist -->
+            <div class="inst-subcard col-6">
+              <div class="inst-subcard-title">
+                <i data-lucide="file-check" size="18"></i>
+                2. Mandatory Documents Checklist
+              </div>
+              <div class="doc-checklist-grid">
+                <div class="doc-badge-item">
+                  <div class="doc-badge-icon"><i data-lucide="camera" size="16"></i></div>
+                  <span>Student Passport Photo</span>
+                </div>
+                <div class="doc-badge-item">
+                  <div class="doc-badge-icon"><i data-lucide="id-card" size="16"></i></div>
+                  <span>Student Aadhaar Card</span>
+                </div>
+                <div class="doc-badge-item">
+                  <div class="doc-badge-icon"><i data-lucide="scroll-text" size="16"></i></div>
+                  <span>Birth / Domicile Certificate</span>
+                </div>
+                <div class="doc-badge-item">
+                  <div class="doc-badge-icon"><i data-lucide="award" size="16"></i></div>
+                  <span>Previous Report Card & TC</span>
+                </div>
+                <div class="doc-badge-item">
+                  <div class="doc-badge-icon"><i data-lucide="users" size="16"></i></div>
+                  <span>Parent Aadhaar Cards</span>
+                </div>
+                <div class="doc-badge-item">
+                  <div class="doc-badge-icon"><i data-lucide="landmark" size="16"></i></div>
+                  <span>Bank Passbook (DBT/Refund)</span>
+                </div>
+              </div>
+              <div class="doc-note-chip">
+                <i data-lucide="alert-circle" size="16" style="flex-shrink:0;"></i>
+                <span>Upload clear scanned copies in <strong>JPG, PNG, or PDF</strong> format (Maximum <strong>5 MB</strong> per file). Original documents must be presented at the time of verification.</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Age Eligibility & Registration Fee Policy -->
+            <div class="inst-subcard col-6">
+              <div class="inst-subcard-title">
+                <i data-lucide="calendar-check" size="18"></i>
+                3. Age Eligibility & Registration Policy
+              </div>
+              <table class="age-table">
+                <thead>
+                  <tr>
+                    <th>Class Applying For</th>
+                    <th>Minimum Age (as on 31 March 2026)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Nursery</strong></td>
+                    <td>3+ Years (Born on or before 31.03.2023)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LKG</strong></td>
+                    <td>4+ Years (Born on or before 31.03.2022)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>UKG</strong></td>
+                    <td>5+ Years (Born on or before 31.03.2021)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Class 1</strong></td>
+                    <td>6+ Years (Born on or before 31.03.2020)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Class 2 to Class 12</strong></td>
+                    <td>Corresponding age + Valid TC from recognized school</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p style="font-size:0.81rem; color:#475569; margin-top:2px;">
+                <strong>Note:</strong> Registration fee (if applicable at the school counter/portal) is strictly <strong>non-refundable</strong> and non-transferable.
+              </p>
+            </div>
+
+            <!-- Card 4: Admission Helpdesk & Office Hours -->
+            <div class="inst-subcard col-6">
+              <div class="inst-subcard-title">
+                <i data-lucide="headphones" size="18"></i>
+                4. Admission Helpdesk & Office Hours
+              </div>
+              <p style="font-size:0.85rem; color:#475569;">
+                For assistance with online registration, class availability, or document verification, please contact our Admission Cell:
+              </p>
+              <div class="helpdesk-rows">
+                <div class="helpdesk-row">
+                  <i data-lucide="clock" size="16" color="#2563eb"></i>
+                  <strong>Office Hours:</strong>
+                  <span>Monday – Saturday, 9:00 AM to 3:00 PM</span>
+                </div>
+                <div class="helpdesk-row">
+                  <i data-lucide="phone-call" size="16" color="#2563eb"></i>
+                  <strong>Helpline:</strong>
+                  <span>+91 79851 17109</span>
+                </div>
+                <div class="helpdesk-row">
+                  <i data-lucide="mail" size="16" color="#2563eb"></i>
+                  <strong>Email Support:</strong>
+                  <span>admissions@mabintercollege.edu.in</span>
+                </div>
+                <div class="helpdesk-row">
+                  <i data-lucide="map-pin" size="16" color="#2563eb"></i>
+                  <strong>Campus Desk:</strong>
+                  <span>Admin Block, Mirza Anwar Baig Inter College</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mandatory Declaration Checkbox -->
+          <div class="declaration-box" id="declarationBox">
+            <input type="checkbox" id="declaration_accepted" name="declaration_accepted" onchange="handleDeclarationChange()" />
+            <label for="declaration_accepted" class="declaration-label">
+              I have read and understood all the instructions, age eligibility criteria, and document requirements for Session 2026–27. I confirm that all information provided will be accurate. <span class="req">*</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- TAB 2 (STEP 2): STUDENT DETAILS (Includes Quick Enquiry OTP Banner) -->
+        <section class="form-card wizard-section" data-step="2">
+          <!-- Pre-Filled Enquiry OTP Banner -->
+          <div class="otp-banner">
+            <div class="otp-text">
+              <h3><i data-lucide="sparkles" size="18"></i> Already filled the Admission Enquiry?</h3>
+              <p>Enter the registered mobile number used during enquiry to auto-fetch your details via OTP.</p>
+            </div>
+            <div class="otp-controls" id="otpStep1">
+              <div class="otp-input-wrap">
+                <span>+91</span>
+                <input type="tel" id="enquiryMobile" maxlength="10" placeholder="Enter 10-digit mobile" />
+              </div>
+              <button type="button" class="btn btn-primary" onclick="sendOtp()">
+                <i data-lucide="send" size="15"></i> Send OTP
+              </button>
+            </div>
+            <div class="otp-controls" id="otpStep2" style="display: none;">
+              <input type="text" id="otpCode" maxlength="6" placeholder="OTP (123456)" style="width: 145px;" />
+              <button type="button" class="btn btn-primary" onclick="verifyOtp()">Verify & Auto-Fill</button>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <div class="section-header-left">
+              <div class="section-icon"><i data-lucide="user" size="20"></i></div>
+              <div>
+                <h3>Student Details</h3>
+                <p>Basic identity, birth, and demographic information of the applicant</p>
+              </div>
+            </div>
+            <span class="step-pill">Step 2 / 5</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field col-3" id="wrap-student_first_name">
+              <label>Student First Name <span class="req">*</span></label>
+              <input type="text" id="student_first_name" name="student_first_name" placeholder="e.g. Aarav" required />
+              <span class="error-msg">First name is required</span>
+            </div>
+
+            <div class="field col-3">
+              <label>Middle Name</label>
+              <input type="text" id="student_middle_name" name="student_middle_name" placeholder="Enter Middle Name" />
+            </div>
+
+            <div class="field col-3" id="wrap-student_last_name">
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" id="student_last_name" name="student_last_name" placeholder="e.g. Sharma" required />
+              <span class="error-msg">Last name is required</span>
+            </div>
+
+            <div class="field col-3">
+              <label>Student Contact Number</label>
+              <input type="tel" id="student_mobile" name="student_mobile" maxlength="10" placeholder="10-digit mobile (optional)" />
+            </div>
+
+            <div class="field col-3" id="wrap-dob">
+              <label>Date of Birth <span class="req">*</span></label>
+              <input type="date" id="dob" name="dob" required onchange="calculateAge()" />
+              <span class="error-msg">Date of birth is required</span>
+            </div>
+
+            <div class="field col-3">
+              <label>Age (Auto-Calculated)</label>
+              <input type="text" id="age_text" name="age_text" placeholder="Select DOB first" readonly />
+            </div>
+
+            <div class="field col-3" id="wrap-gender">
+              <label>Gender <span class="req">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="error-msg">Please select gender</span>
+            </div>
+
+            <div class="field col-3">
+              <label>Aadhaar Number</label>
+              <input type="text" id="student_aadhaar" name="student_aadhaar" maxlength="14" placeholder="XXXX-XXXX-XXXX" oninput="formatAadhaar(this)" />
+            </div>
+
+            <div class="field col-3">
+              <label>Admission / Enquiry No.</label>
+              <input type="text" id="enquiry_no" name="enquiry_no" placeholder="Auto / Office Use" />
+            </div>
+
+            <div class="field col-3">
+              <label>Nationality</label>
+              <input type="text" id="nationality" name="nationality" value="Indian" placeholder="Enter Nationality" />
+            </div>
+
+            <div class="field col-3">
+              <label>Religion</label>
+              <select id="religion" name="religion">
+                <option value="">Select Religion</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Muslim">Muslim</option>
+                <option value="Christian">Christian</option>
+                <option value="Sikh">Sikh</option>
+                <option value="Buddhist">Buddhist</option>
+                <option value="Jain">Jain</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field col-3">
+              <label>Domicile (State / UT)</label>
+              <input type="text" id="domicile_state" name="domicile_state" value="Uttar Pradesh" placeholder="Enter Domicile State" />
+            </div>
+
+            <div class="field col-6">
+              <label>Identification Mark</label>
+              <input type="text" id="identification_mark" name="identification_mark" placeholder="e.g. Mole on right cheek" />
+            </div>
+
+            <div class="field col-6" id="wrap-primary_email">
+              <label>Primary E-Mail Address <span class="req">*</span></label>
+              <input type="email" id="primary_email" name="primary_email" placeholder="parent@example.com" required />
+              <span class="error-msg">Valid email address is required</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3 (STEP 3): ACADEMIC & SIBLING DETAILS -->
+        <section class="form-card wizard-section" data-step="3">
+          <div class="section-header">
+            <div class="section-header-left">
+              <div class="section-icon"><i data-lucide="book-open" size="20"></i></div>
+              <div>
+                <h3>Academic & Sibling Details</h3>
+                <p>Class selection, previous schooling history, and sibling reference</p>
+              </div>
+            </div>
+            <span class="step-pill">Step 3 / 5</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field col-3" id="wrap-current_class">
+              <label>Current / Last Class <span class="req">*</span></label>
+              <select id="current_class" name="current_class" required>
+                <option value="">Select Current Class</option>
+                <option value="None">First Time Admission</option>
+                <option value="Nursery">Nursery</option>
+                <option value="LKG">LKG</option>
+                <option value="UKG">UKG</option>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+              </select>
+              <span class="error-msg">Current class is required</span>
+            </div>
+
+            <div class="field col-3" id="wrap-applying_class">
+              <label>Class Applying For <span class="req">*</span></label>
+              <select id="applying_class" name="applying_class" required>
+                <option value="">Select Target Class</option>
+                <option value="Nursery">Nursery</option>
+                <option value="LKG">LKG</option>
+                <option value="UKG">UKG</option>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+              </select>
+              <span class="error-msg">Applying class is required</span>
+            </div>
+
+            <div class="field col-3">
+              <label>Preferred Section / Stream</label>
+              <select id="preferred_section" name="preferred_section">
+                <option value="">Select Section / Stream</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="Science">Science (PCM / PCB)</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Arts">Humanities / Arts</option>
+              </select>
+            </div>
+
+            <div class="field col-3">
+              <label>How Did You Know About Us?</label>
+              <select id="referral_source" name="referral_source">
+                <option value="">Select Source</option>
+                <option value="Website / Google">Website / Google Search</option>
+                <option value="Social Media">Facebook / Instagram</option>
+                <option value="Parent Referral">Existing Parent / Friend</option>
+                <option value="Banner / Newspaper">Newspaper / Hoarding</option>
+                <option value="Walk-in">Direct Campus Visit</option>
+              </select>
+            </div>
+
+            <div class="field col-4">
+              <label>Previous School Name</label>
+              <input type="text" id="previous_school" name="previous_school" placeholder="Enter Previous School Name" />
+            </div>
+
+            <div class="field col-4">
+              <label>School Board</label>
+              <select id="school_board" name="school_board">
+                <option value="">Select Board</option>
+                <option value="UP Board">UP Board</option>
+                <option value="CBSE">CBSE</option>
+                <option value="ICSE">ICSE / ISC</option>
+                <option value="State Board">Other State Board</option>
+              </select>
+            </div>
+
+            <div class="field col-4">
+              <label>Reason for School Change</label>
+              <input type="text" id="change_reason" name="change_reason" placeholder="e.g. Relocation, Higher Studies" />
+            </div>
+
+            <div class="field col-3">
+              <label>Previous School City</label>
+              <input type="text" id="previous_city" name="previous_city" placeholder="Enter City" />
+            </div>
+
+            <div class="field col-3">
+              <label>Previous School State</label>
+              <input type="text" id="previous_state" name="previous_state" placeholder="Enter State" />
+            </div>
+
+            <div class="field col-3">
+              <label>Previous Result Status</label>
+              <select id="previous_result" name="previous_result">
+                <option value="">Select Result</option>
+                <option value="Passed">Passed / Promoted</option>
+                <option value="Awaited">Result Awaited</option>
+                <option value="Not Applicable">Not Applicable</option>
+              </select>
+            </div>
+
+            <div class="field col-3">
+              <label>Last Class Percentage (%)</label>
+              <input type="number" step="0.01" min="0" max="100" id="last_percentage" name="last_percentage" placeholder="e.g. 88.5" />
+            </div>
+
+            <!-- Sibling Sub-section -->
+            <div class="sub-divider">Sibling Studying in This School (If Applicable)</div>
+
+            <div class="field col-4">
+              <label>Sibling Full Name</label>
+              <input type="text" id="sibling_name" name="sibling_name" placeholder="Enter Sibling Name" />
+            </div>
+
+            <div class="field col-4">
+              <label>Sibling Class</label>
+              <select id="sibling_class" name="sibling_class">
+                <option value="">Select Sibling Class</option>
+                <option value="Nursery">Nursery</option>
+                <option value="LKG">LKG</option>
+                <option value="UKG">UKG</option>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+              </select>
+            </div>
+
+            <div class="field col-4">
+              <label>Sibling Admission Number</label>
+              <input type="text" id="sibling_admission_no" name="sibling_admission_no" placeholder="Enter Admission ID" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4 (STEP 4): PARENT, GUARDIAN & BANK DETAILS -->
+        <section class="form-card wizard-section" data-step="4">
+          <div class="section-header">
+            <div class="section-header-left">
+              <div class="section-icon"><i data-lucide="users" size="20"></i></div>
+              <div>
+                <h3>Parent, Guardian & Bank Details</h3>
+                <p>Family background, emergency contacts, and scholarship/refund bank details</p>
+              </div>
+            </div>
+            <span class="step-pill">Step 4 / 5</span>
+          </div>
+
+          <div class="form-grid">
+            <!-- Father Details -->
+            <div class="sub-divider">Father's Information</div>
+
+            <div class="field col-4" id="wrap-father_name">
+              <label>Father's Full Name <span class="req">*</span></label>
+              <input type="text" id="father_name" name="father_name" placeholder="Enter Father's Name" required />
+              <span class="error-msg">Father's name is required</span>
+            </div>
+
+            <div class="field col-4" id="wrap-father_mobile">
+              <label>Father's Contact Number <span class="req">*</span></label>
+              <input type="tel" id="father_mobile" name="father_mobile" maxlength="10" placeholder="10-digit mobile number" required />
+              <span class="error-msg">Valid 10-digit contact is required</span>
+            </div>
+
+            <div class="field col-4">
+              <label>Father's Aadhaar Number</label>
+              <input type="text" id="father_aadhaar" name="father_aadhaar" maxlength="14" placeholder="XXXX-XXXX-XXXX" oninput="formatAadhaar(this)" />
+            </div>
+
+            <div class="field col-3">
+              <label>Father's Qualification</label>
+              <input type="text" id="father_qualification" name="father_qualification" placeholder="e.g. Graduate, M.Com" />
+            </div>
+
+            <div class="field col-3">
+              <label>Father's Occupation</label>
+              <select id="father_occupation" name="father_occupation">
+                <option value="">Select Occupation</option>
+                <option value="Government Service">Government Service</option>
+                <option value="Private Sector">Private Sector</option>
+                <option value="Business / Self-Employed">Business / Self-Employed</option>
+                <option value="Agriculture">Agriculture</option>
+                <option value="Professional">Doctor / Engineer / Lawyer</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field col-3">
+              <label>Designation / Profession</label>
+              <input type="text" id="father_designation" name="father_designation" placeholder="e.g. Manager, Trader" />
+            </div>
+
+            <div class="field col-3">
+              <label>Annual Income (₹)</label>
+              <input type="number" id="father_annual_income" name="father_annual_income" placeholder="e.g. 450000" />
+            </div>
+
+            <!-- Mother Details -->
+            <div class="sub-divider">Mother's Information</div>
+
+            <div class="field col-4" id="wrap-mother_name">
+              <label>Mother's Full Name <span class="req">*</span></label>
+              <input type="text" id="mother_name" name="mother_name" placeholder="Enter Mother's Name" required />
+              <span class="error-msg">Mother's name is required</span>
+            </div>
+
+            <div class="field col-4">
+              <label>Mother's Contact Number</label>
+              <input type="tel" id="mother_mobile" name="mother_mobile" maxlength="10" placeholder="10-digit mobile number" />
+            </div>
+
+            <div class="field col-4">
+              <label>Mother's Aadhaar Number</label>
+              <input type="text" id="mother_aadhaar" name="mother_aadhaar" maxlength="14" placeholder="XXXX-XXXX-XXXX" oninput="formatAadhaar(this)" />
+            </div>
+
+            <div class="field col-3">
+              <label>Mother's Qualification</label>
+              <input type="text" id="mother_qualification" name="mother_qualification" placeholder="e.g. B.A., M.Sc." />
+            </div>
+
+            <div class="field col-3">
+              <label>Mother's Occupation</label>
+              <select id="mother_occupation" name="mother_occupation">
+                <option value="">Select Occupation</option>
+                <option value="Homemaker">Homemaker</option>
+                <option value="Government Service">Government Service</option>
+                <option value="Private Sector">Private Sector</option>
+                <option value="Business / Self-Employed">Business / Self-Employed</option>
+                <option value="Teaching / Professional">Teaching / Professional</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field col-3">
+              <label>Designation / Profession</label>
+              <input type="text" id="mother_designation" name="mother_designation" placeholder="Enter Designation" />
+            </div>
+
+            <div class="field col-3">
+              <label>Annual Income (₹)</label>
+              <input type="number" id="mother_annual_income" name="mother_annual_income" placeholder="e.g. 0" />
+            </div>
+
+            <!-- Guardian & Important Dates -->
+            <div class="sub-divider">Local Guardian & Family Milestones (Optional)</div>
+
+            <div class="field col-3">
+              <label>Guardian Name</label>
+              <input type="text" id="guardian_name" name="guardian_name" placeholder="If other than parents" />
+            </div>
+
+            <div class="field col-3">
+              <label>Guardian Contact</label>
+              <input type="tel" id="guardian_mobile" name="guardian_mobile" maxlength="10" placeholder="10-digit mobile" />
+            </div>
+
+            <div class="field col-3">
+              <label>Guardian Aadhaar</label>
+              <input type="text" id="guardian_aadhaar" name="guardian_aadhaar" maxlength="14" placeholder="XXXX-XXXX-XXXX" oninput="formatAadhaar(this)" />
+            </div>
+
+            <div class="field col-3">
+              <label>Guardian Occupation</label>
+              <select id="guardian_occupation" name="guardian_occupation">
+                <option value="">Select Occupation</option>
+                <option value="Government Service">Government Service</option>
+                <option value="Private Sector">Private Sector</option>
+                <option value="Business">Business</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field col-4">
+              <label>Father's Date of Birth</label>
+              <input type="date" id="father_dob" name="father_dob" />
+            </div>
+
+            <div class="field col-4">
+              <label>Mother's Date of Birth</label>
+              <input type="date" id="mother_dob" name="mother_dob" />
+            </div>
+
+            <div class="field col-4">
+              <label>Parents' Anniversary Date</label>
+              <input type="date" id="parents_anniversary" name="parents_anniversary" />
+            </div>
+
+            <!-- Bank Details -->
+            <div class="sub-divider">Bank Account Details (For DBT / Scholarship / Caution Refund)</div>
+
+            <div class="field col-4">
+              <label>Account Holder's Name</label>
+              <input type="text" id="bank_holder_name" name="bank_holder_name" placeholder="Name as per bank passbook" />
+            </div>
+
+            <div class="field col-4">
+              <label>Bank Account Number</label>
+              <input type="text" id="bank_account_no" name="bank_account_no" placeholder="Enter Account Number" />
+            </div>
+
+            <div class="field col-4">
+              <label>IFSC Code</label>
+              <input type="text" id="bank_ifsc" name="bank_ifsc" maxlength="11" placeholder="e.g. SBIN0001234" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5 (STEP 5): DOCUMENTS UPLOAD & REMARKS -->
+        <section class="form-card wizard-section" data-step="5">
+          <div class="section-header">
+            <div class="section-header-left">
+              <div class="section-icon"><i data-lucide="folder-up" size="20"></i></div>
+              <div>
+                <h3>Documents Upload & Remarks</h3>
+                <p>Upload clear scanned copies in JPG, PNG, or PDF format (Max 5 MB per file)</p>
+              </div>
+            </div>
+            <span class="step-pill">Step 5 / 5</span>
+          </div>
+
+          <div class="doc-grid" style="margin-bottom: 22px;">
+            <!-- Student Photo -->
+            <div class="upload-box" id="box-photo" ondragover="handleDragOver(event, this)" ondragleave="handleDragLeave(this)" ondrop="handleDrop(event, this, 'photo', 'box-photo', 'status-photo', 'preview-photo')">
+              <input type="file" id="doc_photo" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFile(this, 'photo', 'box-photo', 'status-photo', 'preview-photo')" />
+              <img id="preview-photo" class="upload-preview-img" alt="Student Photo Preview" />
+              <div class="upload-icon" id="icon-photo"><i data-lucide="camera" size="20"></i></div>
+              <div class="upload-title">Student Passport Photo</div>
+              <div class="upload-sub">Click or drag file here (Max 5 MB)</div>
+              <div class="file-status" id="status-photo"></div>
+            </div>
+
+            <!-- Aadhaar Card -->
+            <div class="upload-box" id="box-aadhaar" ondragover="handleDragOver(event, this)" ondragleave="handleDragLeave(this)" ondrop="handleDrop(event, this, 'aadhaar', 'box-aadhaar', 'status-aadhaar', 'preview-aadhaar')">
+              <input type="file" id="doc_aadhaar" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFile(this, 'aadhaar', 'box-aadhaar', 'status-aadhaar', 'preview-aadhaar')" />
+              <img id="preview-aadhaar" class="upload-preview-img" alt="Aadhaar Preview" />
+              <div class="upload-icon" id="icon-aadhaar"><i data-lucide="id-card" size="20"></i></div>
+              <div class="upload-title">Student Aadhaar Card</div>
+              <div class="upload-sub">Front & back copy (Max 5 MB)</div>
+              <div class="file-status" id="status-aadhaar"></div>
+            </div>
+
+            <!-- Birth / Domicile Certificate -->
+            <div class="upload-box" id="box-birth" ondragover="handleDragOver(event, this)" ondragleave="handleDragLeave(this)" ondrop="handleDrop(event, this, 'birth_certificate', 'box-birth', 'status-birth', 'preview-birth')">
+              <input type="file" id="doc_birth" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFile(this, 'birth_certificate', 'box-birth', 'status-birth', 'preview-birth')" />
+              <img id="preview-birth" class="upload-preview-img" alt="Certificate Preview" />
+              <div class="upload-icon" id="icon-birth"><i data-lucide="file-check-2" size="20"></i></div>
+              <div class="upload-title">Birth / Domicile Certificate</div>
+              <div class="upload-sub">Issued by competent authority (Max 5 MB)</div>
+              <div class="file-status" id="status-birth"></div>
+            </div>
+          </div>
+
+          <div class="field col-12">
+            <label>Additional Remarks / Medical or Transport Notes</label>
+            <textarea id="remarks" name="remarks" placeholder="Mention any medical condition, school bus requirement, or special note for the admission desk..."></textarea>
+          </div>
+        </section>
+
+        <!-- Bottom Action Bar -->
+        <div class="action-bar">
+          <div class="action-note">
+            <i data-lucide="shield-check" size="18" color="#16a34a"></i>
+            <span>Your information is securely transmitted to the SchoolMitra Admission Portal.</span>
+          </div>
+          <div class="action-buttons">
+            <button type="button" class="btn btn-reset" onclick="resetForm()">
+              <i data-lucide="rotate-ccw" size="16"></i> Reset
+            </button>
+            <button type="button" class="btn btn-reset" id="btnPrevStep" onclick="prevStep()" style="display: none;">
+              <i data-lucide="arrow-left" size="16"></i> Previous
+            </button>
+            <button type="button" class="btn btn-primary" id="btnProceedTab1" onclick="nextStep()" disabled style="height: 46px; padding: 0 24px;">
+              Proceed to Registration Form <i data-lucide="arrow-right" size="16"></i>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnNextStep" onclick="nextStep()" style="display: none; height: 46px; padding: 0 24px;">
+              Next Step <i data-lucide="arrow-right" size="16"></i>
+            </button>
+            <button type="submit" class="btn btn-submit" id="btnFinalSubmit" style="display: none;">
+              <i data-lucide="check-circle-2" size="18"></i> Review & Submit
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Live ERP JSON Payload Inspector Drawer -->
+    <aside class="json-drawer" id="jsonDrawer" aria-label="Live ERP JSON Payload">
+      <div class="json-drawer-header">
+        <h4><i data-lucide="code-2" size="16"></i> SchoolMitra ERP API Payload</h4>
+        <button type="button" class="toolbar-action-btn" onclick="copyPayloadJson()" style="padding: 4px 10px; font-size: 0.72rem;">
+          <i data-lucide="copy" size="12"></i> Copy JSON
+        </button>
+      </div>
+      <pre class="json-pre" id="liveJsonOutput">{}</pre>
+    </aside>
+  </div>
+
+  <!-- Review & Confirmation Modal -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.25rem; color:#0f172a;">
+          Review Application Summary
+        </h3>
+        <button type="button" onclick="closeModal()" style="background:none; border:none; cursor:pointer; color:#64748b;">
+          <i data-lucide="x" size="22"></i>
+        </button>
+      </div>
+      <p style="font-size:0.88rem; color:#64748b;">Please verify key details before final submission:</p>
+      <table class="summary-table" id="summaryTable"></table>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:#475569;">Generated ERP JSON Payload</span>
+        <button type="button" onclick="copyPayloadJson()" style="background:none; border:none; color:#2563eb; font-size:0.78rem; font-weight:600; cursor:pointer;">
+          Copy JSON
+        </button>
+      </div>
+      <pre class="modal-json-box" id="modalJsonOutput"></pre>
+
+      <div style="display:flex; justify-content:flex-end; gap:12px;">
+        <button type="button" class="btn btn-reset" style="height:42px;" onclick="closeModal()">Edit Details</button>
+        <button type="button" class="btn btn-primary" onclick="confirmFinalSubmit()">Confirm & Submit Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast">
+    <i data-lucide="info" size="18" color="#60a5fa"></i>
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    let currentStep = 1;
+    let maxUnlockedStep = 1;
+    let layoutMode = 'wizard'; // 'wizard' | 'single'
+    const uploadedDocuments = {
+      photo: null,
+      aadhaar: null,
+      birth_certificate: null
+    };
+
+    const stepValidationRules = {
+      1: [
+        { id: 'declaration_accepted', type: 'checkbox' }
+      ],
+      2: [
+        { id: 'student_first_name', wrap: 'wrap-student_first_name', valid: v => v.trim().length > 0 },
+        { id: 'student_last_name', wrap: 'wrap-student_last_name', valid: v => v.trim().length > 0 },
+        { id: 'dob', wrap: 'wrap-dob', valid: v => v.trim().length > 0 },
+        { id: 'gender', wrap: 'wrap-gender', valid: v => v.trim().length > 0 },
+        { id: 'primary_email', wrap: 'wrap-primary_email', valid: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) }
+      ],
+      3: [
+        { id: 'current_class', wrap: 'wrap-current_class', valid: v => v.trim().length > 0 },
+        { id: 'applying_class', wrap: 'wrap-applying_class', valid: v => v.trim().length > 0 }
+      ],
+      4: [
+        { id: 'father_name', wrap: 'wrap-father_name', valid: v => v.trim().length > 0 },
+        { id: 'father_mobile', wrap: 'wrap-father_mobile', valid: v => /^[6-9]\d{9}$/.test(v.trim()) },
+        { id: 'mother_name', wrap: 'wrap-mother_name', valid: v => v.trim().length > 0 }
+      ],
+      5: []
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3600);
+    }
+
+    // --- Tab 1 Declaration Handler ---
+    function handleDeclarationChange() {
+      const checkbox = document.getElementById('declaration_accepted');
+      const box = document.getElementById('declarationBox');
+      const proceedBtn = document.getElementById('btnProceedTab1');
+
+      if (checkbox.checked) {
+        box.classList.add('checked');
+        box.classList.remove('error-shake');
+        proceedBtn.disabled = false;
+        if (maxUnlockedStep < 2) maxUnlockedStep = 2;
+      } else {
+        box.classList.remove('checked');
+        proceedBtn.disabled = true;
+      }
+      updateWizardUI();
+      updateLiveJson();
+    }
+
+    // --- Layout Mode Switcher ---
+    function setLayoutMode(mode) {
+      layoutMode = mode;
+      const btnWizard = document.getElementById('btnWizardMode');
+      const btnSingle = document.getElementById('btnSingleMode');
+
+      if (mode === 'single') {
+        document.body.classList.add('single-page-mode');
+        btnSingle.classList.add('active');
+        btnWizard.classList.remove('active');
+      } else {
+        document.body.classList.remove('single-page-mode');
+        btnWizard.classList.add('active');
+        btnSingle.classList.remove('active');
+      }
+      updateWizardUI();
+    }
+
+    function updateWizardUI() {
+      const prevBtn = document.getElementById('btnPrevStep');
+      const proceedTab1Btn = document.getElementById('btnProceedTab1');
+      const nextBtn = document.getElementById('btnNextStep');
+      const submitBtn = document.getElementById('btnFinalSubmit');
+
+      if (layoutMode === 'single') {
+        prevBtn.style.display = 'none';
+        proceedTab1Btn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'inline-flex';
+        return;
+      }
+
+      document.querySelectorAll('.wizard-section').forEach(sec => {
+        const step = Number(sec.dataset.step);
+        sec.classList.toggle('active-step', step === currentStep);
+      });
+
+      document.querySelectorAll('.step-item').forEach(item => {
+        const step = Number(item.dataset.step);
+        const numEl = document.getElementById(`stepNum${step}`);
+        item.classList.remove('active', 'completed', 'locked');
+
+        if (step === currentStep) {
+          item.classList.add('active');
+          numEl.textContent = step;
+        } else if (step < currentStep) {
+          item.classList.add('completed');
+          numEl.innerHTML = '✓';
+        } else {
+          numEl.textContent = step;
+          if (step > maxUnlockedStep) {
+            item.classList.add('locked');
+          }
+        }
+      });
+
+      prevBtn.style.display = currentStep > 1 ? 'inline-flex' : 'none';
+      proceedTab1Btn.style.display = currentStep === 1 ? 'inline-flex' : 'none';
+      nextBtn.style.display = (currentStep > 1 && currentStep < 5) ? 'inline-flex' : 'none';
+      submitBtn.style.display = currentStep === 5 ? 'inline-flex' : 'none';
+    }
+
+    function validateStep(stepNumber) {
+      if (stepNumber === 1) {
+        const checkbox = document.getElementById('declaration_accepted');
+        const box = document.getElementById('declarationBox');
+        if (!checkbox.checked) {
+          box.classList.add('error-shake');
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Please check the declaration box to accept the admission instructions first.');
+          return false;
+        }
+        return true;
+      }
+
+      const checks = stepValidationRules[stepNumber] || [];
+      let isValid = true;
+      let firstInvalid = null;
+
+      checks.forEach(item => {
+        const el = document.getElementById(item.id);
+        const wrap = document.getElementById(item.wrap);
+        if (!item.valid(el.value)) {
+          wrap.classList.add('has-error');
+          isValid = false;
+          if (!firstInvalid) firstInvalid = el;
+        } else {
+          wrap.classList.remove('has-error');
+        }
+      });
+
+      if (!isValid && firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Please complete all required (*) fields before continuing.');
+      }
+      return isValid;
+    }
+
+    function nextStep() {
+      if (!validateStep(currentStep)) return;
+      if (currentStep < 5) {
+        currentStep++;
+        if (currentStep > maxUnlockedStep) maxUnlockedStep = currentStep;
+        updateWizardUI();
+        document.getElementById('wizardStepper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateWizardUI();
+        document.getElementById('wizardStepper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function goToStep(targetStep) {
+      if (targetStep === currentStep) return;
+
+      if (targetStep > currentStep) {
+        // Validate sequentially up to targetStep
+        for (let s = currentStep; s < targetStep; s++) {
+          if (!validateStep(s)) return;
+          if (s + 1 > maxUnlockedStep) maxUnlockedStep = s + 1;
+        }
+      }
+
+      currentStep = targetStep;
+      updateWizardUI();
+    }
+
+    // --- Age Calculation ---
+    function calculateAge() {
+      const dobVal = document.getElementById('dob').value;
+      const ageField = document.getElementById('age_text');
+      if (!dobVal) {
+        ageField.value = '';
+        updateLiveJson();
+        return;
+      }
+      const dob = new Date(dobVal);
+      const today = new Date();
+      let years = today.getFullYear() - dob.getFullYear();
+      let months = today.getMonth() - dob.getMonth();
+      if (months < 0 || (months === 0 && today.getDate() < dob.getDate())) {
+        years--;
+        months += 12;
+      }
+      ageField.value = years >= 0 ? `${years} Years, ${months} Months` : 'Invalid Date';
+      updateLiveJson();
+    }
+
+    // --- Aadhaar Formatting ---
+    function formatAadhaar(input) {
+      const digits = input.value.replace(/\D/g, '').substring(0, 12);
+      const formatted = digits.match(/.{1,4}/g);
+      input.value = formatted ? formatted.join('-') : '';
+    }
+
+    // --- Drag & Drop + File Upload ---
+    function handleDragOver(e, box) {
+      e.preventDefault();
+      box.classList.add('drag-over');
+    }
+
+    function handleDragLeave(box) {
+      box.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, box, docKey, boxId, statusId, previewId) {
+      e.preventDefault();
+      box.classList.remove('drag-over');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        processUploadedFile(e.dataTransfer.files[0], docKey, boxId, statusId, previewId);
+      }
+    }
+
+    function handleFile(input, docKey, boxId, statusId, previewId) {
+      if (input.files && input.files[0]) {
+        processUploadedFile(input.files[0], docKey, boxId, statusId, previewId);
+      }
+    }
+
+    function processUploadedFile(file, docKey, boxId, statusId, previewId) {
+      const box = document.getElementById(boxId);
+      const status = document.getElementById(statusId);
+      const previewImg = document.getElementById(previewId);
+
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('File exceeds 5 MB limit. Please upload a smaller file.');
+        return;
+      }
+
+      uploadedDocuments[docKey] = {
+        file_name: file.name,
+        mime_type: file.type || 'application/octet-stream',
+        size_kb: Math.round(file.size / 1024)
+      };
+
+      if (file.type && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          previewImg.src = ev.target.result;
+          previewImg.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewImg.style.display = 'none';
+      }
+
+      box.classList.add('uploaded');
+      status.innerHTML = `<i data-lucide="check-circle" size="14"></i> ${file.name} (${Math.round(file.size / 1024)} KB)`;
+      lucide.createIcons();
+      updateLiveJson();
+      showToast(`${file.name} attached successfully.`);
+    }
+
+    // --- OTP Auto-Fill Flow ---
+    function sendOtp() {
+      const mobile = document.getElementById('enquiryMobile').value.trim();
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        showToast('Please enter a valid 10-digit Indian mobile number.');
+        return;
+      }
+      document.getElementById('otpStep1').style.display = 'none';
+      document.getElementById('otpStep2').style.display = 'flex';
+      showToast(`OTP sent to +91 ${mobile} (Demo OTP: 123456)`);
+    }
+
+    function verifyOtp() {
+      const otp = document.getElementById('otpCode').value.trim();
+      if (otp.length < 4) {
+        showToast('Please enter the OTP received on your phone.');
+        return;
+      }
+      const mobile = document.getElementById('enquiryMobile').value.trim();
+      document.getElementById('enquiry_no').value = 'ENQ-2026-0842';
+      document.getElementById('student_first_name').value = 'Aarav';
+      document.getElementById('student_last_name').value = 'Verma';
+      document.getElementById('dob').value = '2014-08-15';
+      calculateAge();
+      document.getElementById('gender').value = 'Male';
+      document.getElementById('primary_email').value = 'rajesh.verma@example.com';
+      document.getElementById('current_class').value = 'Class 6';
+      document.getElementById('applying_class').value = 'Class 7';
+      document.getElementById('father_name').value = 'Rajesh Verma';
+      document.getElementById('father_mobile').value = mobile || '9876543210';
+      document.getElementById('mother_name').value = 'Sunita Verma';
+
+      document.querySelectorAll('.field').forEach(f => f.classList.remove('has-error'));
+      updateLiveJson();
+      showToast('Enquiry details fetched and auto-filled!');
+    }
+
+    // --- Live SchoolMitra ERP JSON Payload Builder ---
+    function buildErpPayload() {
+      const form = document.getElementById('admissionForm');
+      const formData = new FormData(form);
+      return {
+        school_code: 'MABIC-UP-01',
+        academic_session: '2026-2027',
+        declaration_accepted: document.getElementById('declaration_accepted').checked,
+        enquiry_no: formData.get('enquiry_no') || '',
+        student_first_name: formData.get('student_first_name') || '',
+        student_middle_name: formData.get('student_middle_name') || '',
+        student_last_name: formData.get('student_last_name') || '',
+        student_mobile: formData.get('student_mobile') || '',
+        dob: formData.get('dob') || '',
+        age_text: formData.get('age_text') || '',
+        gender: formData.get('gender') || '',
+        student_aadhaar: formData.get('student_aadhaar') || '',
+        nationality: formData.get('nationality') || '',
+        religion: formData.get('religion') || '',
+        domicile_state: formData.get('domicile_state') || '',
+        identification_mark: formData.get('identification_mark') || '',
+        primary_email: formData.get('primary_email') || '',
+        current_class: formData.get('current_class') || '',
+        applying_class: formData.get('applying_class') || '',
+        preferred_section: formData.get('preferred_section') || '',
+        referral_source: formData.get('referral_source') || '',
+        previous_school: formData.get('previous_school') || '',
+        school_board: formData.get('school_board') || '',
+        change_reason: formData.get('change_reason') || '',
+        previous_city: formData.get('previous_city') || '',
+        previous_state: formData.get('previous_state') || '',
+        previous_result: formData.get('previous_result') || '',
+        last_percentage: formData.get('last_percentage') || '',
+        sibling_name: formData.get('sibling_name') || '',
+        sibling_class: formData.get('sibling_class') || '',
+        sibling_admission_no: formData.get('sibling_admission_no') || '',
+        father_name: formData.get('father_name') || '',
+        father_mobile: formData.get('father_mobile') || '',
+        father_aadhaar: formData.get('father_aadhaar') || '',
+        father_qualification: formData.get('father_qualification') || '',
+        father_occupation: formData.get('father_occupation') || '',
+        father_designation: formData.get('father_designation') || '',
+        father_annual_income: formData.get('father_annual_income') || '',
+        mother_name: formData.get('mother_name') || '',
+        mother_mobile: formData.get('mother_mobile') || '',
+        mother_aadhaar: formData.get('mother_aadhaar') || '',
+        mother_qualification: formData.get('mother_qualification') || '',
+        mother_occupation: formData.get('mother_occupation') || '',
+        mother_designation: formData.get('mother_designation') || '',
+        mother_annual_income: formData.get('mother_annual_income') || '',
+        guardian_name: formData.get('guardian_name') || '',
+        guardian_mobile: formData.get('guardian_mobile') || '',
+        guardian_aadhaar: formData.get('guardian_aadhaar') || '',
+        guardian_occupation: formData.get('guardian_occupation') || '',
+        father_dob: formData.get('father_dob') || '',
+        mother_dob: formData.get('mother_dob') || '',
+        parents_anniversary: formData.get('parents_anniversary') || '',
+        bank_holder_name: formData.get('bank_holder_name') || '',
+        bank_account_no: formData.get('bank_account_no') || '',
+        bank_ifsc: formData.get('bank_ifsc') || '',
+        remarks: formData.get('remarks') || '',
+        documents: uploadedDocuments
+      };
+    }
+
+    function updateLiveJson() {
+      const jsonStr = JSON.stringify(buildErpPayload(), null, 2);
+      document.getElementById('liveJsonOutput').textContent = jsonStr;
+    }
+
+    document.getElementById('admissionForm').addEventListener('input', function(e) {
+      const wrap = e.target.closest('.field');
+      if (wrap) wrap.classList.remove('has-error');
+      updateLiveJson();
+    });
+
+    document.getElementById('admissionForm').addEventListener('change', updateLiveJson);
+
+    function toggleJsonDrawer() {
+      const workspace = document.getElementById('workspace');
+      const btn = document.getElementById('btnToggleJson');
+      workspace.classList.toggle('with-json');
+      btn.classList.toggle('active-json');
+      updateLiveJson();
+    }
+
+    function copyTextToClipboard(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyPayloadJson() {
+      const jsonStr = JSON.stringify(buildErpPayload(), null, 2);
+      copyTextToClipboard(jsonStr, 'ERP JSON payload copied to clipboard!');
+    }
+
+    function copyCleanHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const toolbar = clone.querySelector('#erpToolbar');
+      const drawer = clone.querySelector('#jsonDrawer');
+      if (toolbar) toolbar.remove();
+      if (drawer) drawer.remove();
+      const ws = clone.querySelector('#workspace');
+      if (ws) ws.classList.remove('with-json');
+      const cleanDoc = '<!DOCTYPE html>\n' + clone.outerHTML;
+      copyTextToClipboard(cleanDoc, 'Clean production index.html (without ERP toolbar) copied!');
+    }
+
+    // --- Final Form Submission & Review Modal ---
+    document.getElementById('admissionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      for (let step = 1; step <= 5; step++) {
+        if (!validateStep(step)) {
+          if (layoutMode === 'wizard') {
+            currentStep = step;
+            updateWizardUI();
+          }
+          return;
+        }
+      }
+
+      const payload = buildErpPayload();
+      const rows = [
+        ['Student Full Name', `${payload.student_first_name} ${payload.student_middle_name} ${payload.student_last_name}`.replace(/\s+/g, ' ').trim()],
+        ['Date of Birth & Age', `${payload.dob} (${payload.age_text})`],
+        ['Gender', payload.gender],
+        ['Applying For Class', `${payload.applying_class}${payload.preferred_section ? ' - ' + payload.preferred_section : ''}`],
+        ['Father\'s Name', payload.father_name],
+        ['Father\'s Contact', `+91 ${payload.father_mobile}`],
+        ['Mother\'s Name', payload.mother_name],
+        ['Primary Email', payload.primary_email],
+        ['Attached Documents', Object.entries(uploadedDocuments).filter(([, v]) => v).map(([k]) => k).join(', ') || 'None']
+      ];
+
+      document.getElementById('summaryTable').innerHTML = rows
+        .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
+        .join('');
+
+      document.getElementById('modalJsonOutput').textContent = JSON.stringify(payload, null, 2);
+      document.getElementById('reviewModal').classList.add('open');
+    });
+
+    function closeModal() {
+      document.getElementById('reviewModal').classList.remove('open');
+    }
+
+    function confirmFinalSubmit() {
+      closeModal();
+      showToast('Registration submitted successfully! Reference ID: REG-2026-9914');
+    }
+
+    function resetForm() {
+      document.getElementById('admissionForm').reset();
+      uploadedDocuments.photo = null;
+      uploadedDocuments.aadhaar = null;
+      uploadedDocuments.birth_certificate = null;
+
+      document.querySelectorAll('.field').forEach(f => f.classList.remove('has-error'));
+      document.querySelectorAll('.upload-box').forEach(b => b.classList.remove('uploaded'));
+      document.querySelectorAll('.upload-preview-img').forEach(img => { img.style.display = 'none'; img.src = ''; });
+      document.querySelectorAll('.file-status').forEach(s => s.textContent = '');
+
+      const declBox = document.getElementById('declarationBox');
+      declBox.classList.remove('checked', 'error-shake');
+      document.getElementById('btnProceedTab1').disabled = true;
+
+      currentStep = 1;
+      maxUnlockedStep = 1;
+      updateWizardUI();
+      updateLiveJson();
+      showToast('Form has been reset.');
+    }
+
+    // Initialize UI & JSON state
+    updateWizardUI();
+    updateLiveJson();
+  </script>
+</body>
+</html>
